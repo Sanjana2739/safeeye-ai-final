@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeEYE AI - Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login">
+
+<div class="theme-toggle" style="display: flex; align-items: center; gap: 10px;">
+  <select id="lang-select" onchange="window.changeLanguage(this.value)" style="width: 80px; padding: 5px; border-radius: 4px; background: var(--card); color: var(--text); border: 1px solid var(--accent);">
+    <option value="en">ENG</option>
+    <option value="hi">हिन्दी</option>
+    <option value="kn">ಕನ್ನಡ</option>
+    <option value="mr">मराठी</option>
+  </select>
+  <button onclick="toggleTheme()">🌙</button>
+</div>
+
+<h1 class="app-title">SafeEYE AI</h1>
+
+<div class="container">
+  <h2 id="form-title" data-i18n="login">Login</h2>
+
+  <div id="extra-fields" class="hidden">
+    <input type="text" id="name" data-i18n-placeholder="namePl" placeholder="Full Name">
+    <div class="phone-group">
+      <select id="countryCode">
+        <option value="+91">+91 India</option>
+        <option value="+1">+1 USA</option>
+      </select>
+      <input type="tel" id="phone" data-i18n-placeholder="phonePl" placeholder="10-digit number" maxlength="10">
+    </div>
+    <input type="text" id="cameraId" data-i18n-placeholder="camPl" placeholder="Camera ID (required)">
+  </div>
+
+  <input type="email" id="email" data-i18n-placeholder="emailPl" placeholder="Email">
+  <input type="password" id="password" data-i18n-placeholder="passPl" placeholder="Password">
+
+  <button onclick="handleAuth()" id="main-btn" data-i18n="login">Login</button>
+
+  <p id="toggle-text">
+    <span data-i18n="noAcc">Don't have an account?</span> 
+    <span onclick="toggleForm()" style="color: var(--accent); cursor: pointer;" data-i18n="regLink">Register</span>
+  </p>
+</div>
+
+<!-- Only load these two modules -->
+<script type="module" src="firebase-init.js"></script>
+<script type="module" src="app.js"></script>
+
+</body>
+</html>

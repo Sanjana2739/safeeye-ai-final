@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeEYE AI - History</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-nav">
+        <div class="header-left">
+            <button class="slider-toggle" onclick="location.href='dashboard.html'" data-i18n="hist_back">Back</button>
+            <select id="lang-select" onchange="changeLanguage(this.value)">
+                <option value="en">EN</option>
+                <option value="hi">HI</option>
+                <option value="kn">KN</option>
+                <option value="mr">MR</option>
+            </select>
+        </div>
+
+        <h1 class="main-title" data-i18n="hist_title">History</h1>
+
+        <div class="header-right">
+            <button class="icon-btn" onclick="toggleTheme()">🌓</button>
+            <button class="logout-link" onclick="logout()" data-i18n="logout">Logout</button>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <div class="content">
+            <div class="filter-bar">
+                <input type="text" id="filter-name" data-i18n-placeholder="hist_action_by" oninput="applyFilters()" class="side-input" style="width: 160px;">
+                <input type="text" id="filter-cam" data-i18n-placeholder="hist_camera_id" oninput="applyFilters()" class="side-input" style="width: 120px;">
+                <input type="date" id="filter-date" onchange="applyFilters()" class="side-input" style="width: 150px;">
+                
+                <select id="filter-anomaly" onchange="applyFilters()" class="side-input" style="width: 150px;">
+                    <option value="All" data-i18n="hist_all_anomalies">All Anomalies</option>
+                    <option value="Fire" data-i18n="fire_type">Fire</option>
+                    <option value="Smoke" data-i18n="smoke">Smoke</option>
+                    <option value="Fight" data-i18n="fight">Fight</option>
+                    <option value="Knife" data-i18n="knife">Knife</option>
+                    <option value="Handgun" data-i18n="handgun">Handgun</option>
+                </select>
+                
+                <input 
+                    type="number"
+                    id="filter-min-confidence"
+                    data-i18n-placeholder="hist_min_conf"
+                    oninput="applyFilters()"
+                    class="side-input"
+                    style="width: 120px;"
+                    min="0"
+                    max="100"
+                >
+
+                <input 
+                    type="number"
+                    id="filter-max-confidence"
+                    data-i18n-placeholder="hist_max_conf"
+                    oninput="applyFilters()"
+                    class="side-input"
+                    style="width: 120px;"
+                    min="0"
+                    max="100"
+                >
+                <select id="filter-sort" onchange="applyFilters()" class="side-input" style="width: 130px;">
+                    <option value="desc" data-i18n="hist_newest_first">Newest First</option>
+                    <option value="asc" data-i18n="hist_oldest_first">Oldest First</option>
+                </select>
+                <button class="btn-delete-hist" onclick="deleteAllHistory()" style="background: #ef4444; border: 1px solid white; color: white; margin-left: auto;">
+                    <span data-i18n="delete_all_history">DELETE ALL RECORDS</span>
+                </button>
+            </div>
+
+            <div id="history-list"></div>
+        </div>
+    </div>
+
+    <!-- IMPORTANT: LOAD TRANSLATIONS FIRST, THEN HISTORY LOGIC -->
+    <script src="translations.js"></script>
+    <script type="module" src="firebase-init.js"></script>
+    <script type="module" src="history.js"></script>
+</body>
+</html>

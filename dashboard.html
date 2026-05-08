@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeEYE AI Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="top-nav">
+    <div class="header-left">
+      <button class="slider-toggle" onclick="toggleSidebar()" data-i18n="slider">☰ More Options</button>
+    </div>
+
+    <div class="header-center">
+      <!-- SafeEYE AI stays SAME -->
+      <h1 class="main-title">
+        SafeEYE AI <span data-i18n="dashboard">Dashboard</span>
+      </h1>
+    </div>
+
+    <div class="header-right">
+
+      <!-- LANGUAGE SELECT -->
+      <select id="lang-select" onchange="changeLanguage(this.value)">
+        <option value="en">EN</option>
+        <option value="hi">HI</option>
+        <option value="kn">KN</option>
+        <option value="mr">MR</option>
+      </select>
+
+      <button class="icon-btn" onclick="toggleTheme()">🌓</button>
+
+      <button class="logout-link" onclick="logout(event)" data-i18n="logout">Logout</button>
+    </div>
+  </header>
+
+  <div class="wrapper">
+    <nav id="sidebar" class="sidebar">
+
+      <!-- Manage Account -->
+      <div class="sidebar-item" onclick="toggleSection('account-section')" data-i18n="manage_account">
+        Manage Account
+      </div>
+
+      <div id="account-section" class="sidebar-manage-panel hidden">
+        <input type="text" id="acc-name-input" class="side-input"
+               placeholder="Full Name" data-i18n-placeholder="full_name">
+
+        <input type="tel" id="acc-phone-input" class="side-input"
+               placeholder="Phone Number" data-i18n-placeholder="phone_number">
+
+        <button class="btn-save" onclick="updateProfile()" data-i18n="update_profile">
+          Update Profile
+        </button>
+
+        <hr class="divider">
+
+        <div id="pswd-flow">
+          <input type="password" id="old-pswd" class="side-input"
+                 placeholder="Current Password" data-i18n-placeholder="current_password">
+
+          <button class="btn-save" style="background: #38bdf8;"
+                  onclick="verifyOldPassword()" data-i18n="verify_password">
+            Verify Password
+          </button>
+        </div>
+
+        <div id="new-pswd-section" class="hidden">
+          <input type="password" id="new-pswd" class="side-input"
+                 placeholder="New Password" data-i18n-placeholder="new_password">
+
+          <button class="btn-save" onclick="updatePassword()" data-i18n="set_new_password">
+            Set New Password
+          </button>
+        </div>
+      </div>
+
+      <!-- Manage Camera -->
+      <div class="sidebar-item" onclick="toggleSection('camera-section')" data-i18n="manage_camera">
+        Manage Camera Details
+      </div>
+
+      <div id="camera-section" class="sidebar-manage-panel hidden">
+        <div id="camera-list"></div>
+
+        <div class="side-add-box">
+          <input type="text" id="new-cam-id" class="side-input"
+                 placeholder="Cam ID" data-i18n-placeholder="cam_id">
+
+          <button class="btn-save" onclick="addCamera()" data-i18n="add">
+            Add
+          </button>
+        </div>
+      </div>
+
+      <!-- Emergency Contacts -->
+      <div class="sidebar-item" onclick="toggleSection('emergency-contacts-section')" data-i18n="emergency_contacts">
+        Emergency Contacts
+      </div>
+
+      <div id="emergency-contacts-section" class="sidebar-manage-panel hidden">
+
+        <div class="contact-display-list">
+          <!-- IMPORTANT: IDs for translation -->
+          <div class="contact-row-static">
+            <span data-i18n="police">POLICE</span>: <span data-num="100">100</span>
+          </div>
+          <div class="contact-row-static">
+            <span data-i18n="fire">FIRE BRIGADE</span>: <span data-num="101">101</span>
+          </div>
+          <div class="contact-row-static">
+            <span data-i18n="ambulance">AMBULANCE</span>: <span data-num="102">102</span>
+          </div>
+
+          <div id="sidebar-custom-contacts"></div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="side-add-box">
+
+          <label style="font-size: 12px;" data-i18n="name">Name:</label>
+          <input type="text" id="new-contact-name" class="side-input"
+                 placeholder="Enter Name" data-i18n-placeholder="enter_name">
+
+          <label style="font-size: 12px;" data-i18n="country_code">Country Code:</label>
+          <select id="country-code" class="side-input">
+            <option value="+91">+91 (IN)</option>
+            <option value="+1">+1 (US)</option>
+            <option value="+44">+44 (UK)</option>
+          </select>
+
+          <label style="font-size: 12px;" data-i18n="phone_number">Phone Number:</label>
+          <input type="text" id="new-contact-num" class="side-input"
+                 placeholder="10 Digits" maxlength="10" data-i18n-placeholder="ten_digits">
+
+          <button class="btn-save" onclick="saveGlobalContact()" data-i18n="add_contact">
+            Add Contact
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-item" onclick="location.href='history.html'" data-i18n="history">
+        History
+      </div>
+
+    </nav>
+
+    <main class="content">
+            <!-- Add this inside <main class="content">, right above <div id="notif-area"> -->
+      <div class="action-bar">
+        <button id="decline-all-btn" class="btn decline-all-small" onclick="declineAll()">
+            <span data-i18n="decline_all">DECLINE ALL</span>
+        </button>
+    </div>
+
+
+      <div id="notif-area"></div>
+    </main>
+  </div>
+
+  <!-- IMPORTANT ORDER -->
+<!-- Load translations first (Standard Script) -->
+<script src="translations.js"></script>
+
+<!-- Load Firebase Initialization (Module) -->
+<script type="module" src="firebase-init.js"></script>
+
+<!-- Load Dashboard Logic (Module) -->
+<script type="module" src="dashboard.js"></script>
+
+</body>
+</html>
